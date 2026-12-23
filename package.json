@@ -1,0 +1,31 @@
+{
+  "name": "levoh",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared spending budgets for chains of AI agents, enforced on MOI.",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "spike": "tsx scripts/spike.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "js-mal-sdk": "0.1.0-rc3",
+    "js-moi-sdk": "0.9.0-rc3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}
