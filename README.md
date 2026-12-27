@@ -45,7 +45,7 @@ npm install
 npm run dev
 ```
 
-On a phone: open this repo on GitHub, tap **Code**, **Codespaces**, **Create codespace**, then run the two commands above in the terminal and open the forwarded port. If the repo has GitHub Pages switched on (Settings, Pages, Source: GitHub Actions), the live demo is published from `main` automatically.
+On a phone: open this repo on GitHub, tap **Code**, **Codespaces**, **Create codespace**, then run the two commands above in the terminal and open the forwarded port. The demo is a static build with no environment variables, so it deploys to Vercel straight from `main`.
 
 ## What is real and what is simulated
 
