@@ -66,11 +66,11 @@ export const SCENARIOS: readonly Scenario[] = [
   {
     id: "pause-agent",
     title: "Pause one agent",
-    blurb: "You pause Restock. Its next order is refused while the other agents carry on.",
+    blurb: "You pause Restock. Packaging still buys, and Restock's next order is refused.",
     steps: [
       { kind: "pause", agent: "restock" },
-      buy("restock", "Alaba Wholesale", "groceries", 20_000, "Indomie noodles, 17 cartons"),
       buy("packaging", "Yaba Packaging", "packaging", 12_000, "Nylon bags, 2,000 pcs"),
+      buy("restock", "Alaba Wholesale", "groceries", 20_000, "Indomie noodles, 17 cartons"),
     ],
   },
   {

@@ -12,6 +12,7 @@ export function Scenarios({
   async function play(id: string) {
     const s = SCENARIOS.find((x) => x.id === id)!;
     onRun(id);
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     try {
       await runScenario(shop, s);
     } finally {

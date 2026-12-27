@@ -53,8 +53,8 @@ describe("demo stories", () => {
 
   it("pausing one agent leaves the others working", async () => {
     const snap = await play("pause-agent");
-    expect(snap.entries[1]).toMatchObject({ agent: "restock", paid: false, code: "AGENT_NOT_ACTIVE" });
-    expect(snap.entries[0]).toMatchObject({ agent: "packaging", paid: true });
+    expect(snap.entries[0]).toMatchObject({ agent: "restock", paid: false, code: "AGENT_NOT_ACTIVE" });
+    expect(snap.entries[1]).toMatchObject({ agent: "packaging", paid: true });
     expect(snap.agents.find((a) => a.key === "restock")!.status).toBe("paused");
   });
 

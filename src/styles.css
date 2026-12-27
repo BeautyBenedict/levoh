@@ -55,6 +55,13 @@ select {
   color: inherit;
 }
 
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
 :focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
@@ -170,7 +177,6 @@ select {
   height: 44px;
   background: var(--paper-2);
   border: 1.5px solid var(--ink);
-  margin-right: 6px;
 }
 
 .bar-ticks {
@@ -194,7 +200,7 @@ select {
 .bar-end {
   position: absolute;
   z-index: 3;
-  right: -7px;
+  right: -3px;
   top: -9px;
   bottom: -9px;
   width: 4px;
@@ -316,7 +322,14 @@ select {
 .story.lead .soft {
   color: #c9d4ea;
 }
-.story.lead:hover:not(:disabled) {
+.story.lead:hover:not(:disabled),
+.story.lead:active:not(:disabled) {
+  background: #22356a;
+}
+.story:active:not(:disabled) {
+  background: var(--rule-soft);
+}
+.story.lead:active:not(:disabled) {
   background: #22356a;
 }
 .story:disabled {
@@ -347,32 +360,38 @@ select {
 
 /* ---- agents ------------------------------------------------------------------------- */
 
-.agents {
+.agents,
+.children {
   list-style: none;
   padding: 0;
-  margin: 12px 0 0;
+  margin: 0;
+}
+.agents {
+  margin-top: 12px;
 }
 
-.agent {
+/* a child list hangs off one continuous line, so it is clear whose slice it is */
+.children {
+  margin-left: 6px;
+  padding-left: 16px;
+  border-left: 2px solid var(--rule);
+}
+
+.agent-card {
   padding: 14px 0 6px;
   border-bottom: 1px solid var(--rule);
 }
-.agent.depth-1 {
-  margin-left: 14px;
-  padding-left: 14px;
-  border-left: 2px solid var(--rule);
-}
-.agent.depth-2 {
-  margin-left: 28px;
-  padding-left: 14px;
-  border-left: 2px solid var(--rule);
-}
 
 .agent-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  column-gap: 10px;
+  align-items: start;
 }
+.agent-head .swatch {
+  margin-top: 0.4rem;
+}
+
 .agent-name {
   display: grid;
   flex: 1;
@@ -389,6 +408,7 @@ select {
 .status {
   font-weight: 650;
   font-size: 0.9375rem;
+  padding-top: 2px;
 }
 .status.active {
   color: var(--green);
@@ -414,12 +434,31 @@ select {
   background: var(--ochre);
 }
 
-.agent-nums b {
-  font-weight: 700;
+.figs {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.figs p {
+  display: grid;
+  gap: 0;
+}
+.figs .right {
+  text-align: right;
+}
+.figs b {
+  font-size: 1.1875rem;
+  font-weight: 720;
+  font-stretch: 85%;
+}
+.figs small {
+  font-size: 0.8125rem;
 }
 
-.status-paused .agent-name b,
-.status-revoked .agent-name b {
+.agent-card.status-paused .agent-name b,
+.agent-card.status-revoked .agent-name b {
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
 }
