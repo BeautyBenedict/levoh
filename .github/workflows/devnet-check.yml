@@ -1,0 +1,55 @@
+# .github/workflows/devnet-check.yml
+# Runs the MOI devnet check on GitHub's servers, so it needs no terminal.
+# Run it twice from the Actions tab:
+#   1st run: makes four throwaway wallets and prints their addresses. Claim faucet tokens for each.
+#   2nd run: runs the real checks against the devnet and prints PASS/FAIL.
+# The wallet keys are kept in the Actions cache (never printed, never committed).
+name: Devnet check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  spike:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Restore the throwaway wallets from the last run
+        uses: actions/cache/restore@v4
+        with:
+          path: .env.local
+          key: levoh-spike-wallets-none
+          restore-keys: levoh-spike-wallets-
+
+      - name: Run the devnet check
+        shell: bash
+        run: |
+          set +e
+          npm run spike 2>&1 | tee spike.log
+          code=${PIPESTATUS[0]}
+          {
+            echo '### Devnet check output'
+            echo '```'
+            cat spike.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $code
+
+      - name: Keep the wallets for the next run
+        if: always() && hashFiles('.env.local') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .env.local
+          key: levoh-spike-wallets-${{ github.run_id }}

@@ -69,7 +69,7 @@ export function BudgetBar({ snap }: { snap: Snapshot }) {
         </ul>
       )}
 
-      {latest && (
+      {latest && !snap.revoked && (
         <p className={`last ${latest.paid ? "ok" : "no"}`} role="status">
           <b>
             {nameOf(latest.agent)}'s {formatNaira(latest.amount)} order was {latest.paid ? "paid" : "refused"}.
